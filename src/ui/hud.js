@@ -35,7 +35,7 @@ on('levelStart', ({ index, meta }) => { el['hud-level'].textContent = `${String(
 on('spotted', ({ message }) => post(message));
 
 export function updateHud(state) {
-  root.classList.toggle('on', state.mode !== 'title');
+  root.classList.toggle('on', ['travel', 'play', 'result'].includes(state.mode));
   root.classList.toggle('play', state.mode === 'play' || state.mode === 'result');
   if (state.mode === 'play') {
     const p = Math.max(0, state.timer.left / state.timer.total);

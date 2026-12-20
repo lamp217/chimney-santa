@@ -65,7 +65,7 @@ try {
   while (Date.now() - started < 60000) { const s = await snap(); if (s.mode === 'caught') { console.log('idle run:', JSON.stringify(s)); break; } if (s.mode === 'win') fail('idle run should be caught'); await sleep(200); }
   if ((await snap()).mode !== 'caught') fail('idle run never reached caught');
   const shot = await ev(`document.querySelectorAll('.wa-shot .wa-msg').length`);
-  if (shot !== 4) fail('caught screen should show 3 strikes + police line, got ' + shot);
+  if (shot !== 3) fail('caught screen should show the 3 strike messages, got ' + shot);
 
   // 3. Stretch stubs load and skip
   await go('?all=1&level=jharokha&skipintro');

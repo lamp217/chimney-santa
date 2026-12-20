@@ -70,8 +70,7 @@ export function showCaught(score, index, onPlay) {
   showScreen(`
     <h1 class="bad">CAUGHT.</h1>
     <p class="tagline">House ${index + 1}. The society group has decided.</p>
-    <div class="wa-shot"><div class="wa-head"><span class="wa-avatar">🏠</span><b>Sunshine Residency RWA</b></div>${msgs}
-      <div class="wa-msg"><i>Secretary Mr. Iyer</i>Who is this red man? Calling police. 🚓</div></div>
+    <div class="wa-shot"><div class="wa-head"><span class="wa-avatar">🏠</span><b>Sunshine Residency RWA</b></div>${msgs}</div>
     <div class="stats"><div>SCORE ${pad(score)}</div><div>BEST ${pad(Math.max(state.best, score))}</div></div>
     <button data-action="play">TRY AGAIN</button>`, { play: onPlay }, 'end');
 }
@@ -89,6 +88,6 @@ const TEXTS = [
   'Anyone else hear bells? Just me?',
 ];
 export function nextWhatsapp(strike, rng) {
-  if (strike >= 3) return { sender: 'Secretary Mr. Iyer', text: 'Calling police.' };
+  if (strike >= 3) return { sender: 'Secretary Mr. Iyer', text: 'Who is this red man? Calling police. 🚓' };
   return { sender: rng.pick(SENDERS), text: rng.pick(TEXTS) };
 }

@@ -41,7 +41,7 @@ Title (sleigh crossing a skyline with zero chimneys) → DELIVER → **landing g
 | `caught` | The RWA group screenshot: the three messages + "Who is this red man? Calling police. 🚓" | busted |
 
 ### THE WHATSAPP FAIL METER (global; the health bar is the joke)
-Every fail posts one message to **Sunshine Residency RWA 🏠** in the top-right corner: typing dots, then the message, then a ping. The panel stays collapsed to its header until a message arrives, unfolds for 4 s, folds back. Three messages = `caught`. Strike 3 is always *Secretary Mr. Iyer: "Calling police."* The pool (in `screens.js`): *"Red colour uncle on terrace??"*, *"Someone's dog is barking since 2 min, pls check"*, *"Is Amazon delivering at 2am now?"*, *"Watchman sleeping again 🙄"*, *"Who left the gate open. WHO."*, *"Saw a reindeer. Not joking."*, *"Pls do not feed stray Santas"*, *"Anyone else hear bells? Just me?"*
+Every fail posts one message to **Sunshine Residency RWA 🏠** in the top-right corner: typing dots, then the message, then a ping. The panel stays collapsed to its header until a message arrives, unfolds for 4 s, folds back. Three messages = `caught`. Strike 3 is always *Secretary Mr. Iyer: "Who is this red man? Calling police. 🚓"* The pool (in `screens.js`): *"Red colour uncle on terrace??"*, *"Someone's dog is barking since 2 min, pls check"*, *"Is Amazon delivering at 2am now?"*, *"Watchman sleeping again 🙄"*, *"Who left the gate open. WHO."*, *"Saw a reindeer. Not joking."*, *"Pls do not feed stray Santas"*, *"Anyone else hear bells? Just me?"*
 
 ### SCORING
 Delivered `100 + 10 × ⌈seconds left⌉`. Clean run (0 strikes, all delivered) `+500`. Best in `localStorage['ncs.best']`. No score for a skipped stub.

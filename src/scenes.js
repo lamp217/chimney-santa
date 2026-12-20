@@ -49,20 +49,20 @@ export function drawEnd(g, t, kind) {
     sky(g, L.dawn); stars(g, t, 25); moon(g, 840, 80, 26);
     skyline(g, 420, 9, '#2b2550');
     rect(g, 0, 400, W, H - 400, '#4a4350'); rect(g, 0, 394, W, 10, '#6a6272');
-    waterTank(g, 480, 400, 2.6);
-    santa(g, 480, 300, 'relaxed', 0.95);
-    rrect(g, 516, 258, 12, 14, 2, '#fff'); // chai glass
-    for (let i = 0; i < 3; i++) circle(g, 522 + Math.sin(t * 2 + i) * 4, 248 - i * 8 - (t * 10 % 8), 2, 'rgba(255,255,255,0.5)');
+    waterTank(g, 790, 400, 2.6);                          // right of the headline, not under it
+    santa(g, 790, 300, 'relaxed', 0.95);
+    rrect(g, 826, 258, 12, 14, 2, '#fff'); // chai glass
+    for (let i = 0; i < 3; i++) circle(g, 832 + Math.sin(t * 2 + i) * 4, 248 - i * 8 - (t * 10 % 8), 2, 'rgba(255,255,255,0.5)');
     return;
   }
   const flash = Math.sin(t * 6) > 0;
   sky(g, flash ? ['#4a1030', '#2a1a4a'] : ['#101a4a', '#2a1a4a']);
   skyline(g, H + 20, 7, '#1d1a3a');
   g.globalAlpha = 0.25; rect(g, 0, 0, W, H, flash ? '#ff3030' : '#3060ff'); g.globalAlpha = 1;
-  santa(g, 200, 500, 'busted', 1);
-  // torches from every balcony
+  santa(g, 780, 500, 'busted', 1.1);                      // right of the screen copy, like the win scene
+  // torches from every balcony converge on him
   for (let i = 0; i < 6; i++) {
-    const x = 380 + i * 95, on = Math.sin(t * 5 + i) > -0.2;
-    if (on) { g.globalAlpha = 0.18; g.fillStyle = L.gold; g.beginPath(); g.moveTo(x, 150 + (i % 2) * 90); g.lineTo(190, 430); g.lineTo(230, 470); g.closePath(); g.fill(); g.globalAlpha = 1; }
+    const x = 120 + i * 95, on = Math.sin(t * 5 + i) > -0.2;
+    if (on) { g.globalAlpha = 0.18; g.fillStyle = L.gold; g.beginPath(); g.moveTo(x, 150 + (i % 2) * 90); g.lineTo(760, 430); g.lineTo(810, 470); g.closePath(); g.fill(); g.globalAlpha = 1; }
   }
 }

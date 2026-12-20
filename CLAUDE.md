@@ -55,7 +55,7 @@ Only edit files your owner owns. If you need a change in someone else's file, te
 4. **Input is intent.** `input.x/y` in logical pixels, `down / pressed / released`, `keys / tapped`, plus `held()` and `justPressed()` helpers. Space mirrors the pointer button so everything works on keyboard. Levels never add DOM listeners.
 5. **Logical 960×540.** Draw in those pixels; `draw.js` handles DPR and the CSS letterboxes. HUD occupies the top 60px and the WhatsApp panel the top-right 280×(up to 60%) when it unfolds: keep win zones out of there.
 6. **Numbers live in `TUNING`.** No magic numbers in logic. Geometry of a level is in its block so Product can tune it.
-7. **The three-strike rule is sacred.** Every fail posts one WhatsApp message. The third is always "Calling police."
+7. **The three-strike rule is sacred.** Every fail posts one WhatsApp message. The third is always Mr. Iyer calling the police.
 
 ## Git
 - Branch from `main`: `git checkout -b <yourname>/<task>`. Small commits. Merge to `main` often (at least every 30 min).
