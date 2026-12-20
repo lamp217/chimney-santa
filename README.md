@@ -8,6 +8,9 @@ A WarioWare-style run of one-screen mini-games: each stop is a different kind of
 
 ## Play it
 
+**Live:** https://lamp217.github.io/chimney-santa/ · **Source:** https://github.com/lamp217/chimney-santa
+
+Locally:
 ```
 python3 -m http.server 8000
 ```
