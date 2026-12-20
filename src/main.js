@@ -11,6 +11,14 @@ import { unlockAudio, toggleMute } from './audio.js';
 import { updateHud } from './ui/hud.js';
 import { showTitle, showTravel, showResult, showWin, showCaught, hideScreen, nextWhatsapp } from './ui/screens.js';
 import { drawTitle, drawLanding, drawTravel, drawEnd } from './scenes.js';
+import { text, SANS } from './draw.js';
+
+// Renderer: '3d' (Three.js dioramas, default) or '2d' (?r=2d, the canvas fallback). 3D modules load lazily so 2D never pays for them.
+const params0 = new URLSearchParams(location.search);
+const want3d = params0.get('r') !== '2d';
+let r3d = null;   // { scene module, VIEWS }
+if (want3d) Promise.all([import('./render3d/scene.js'), import('./render3d/index.js'), import('./render3d/cinematics.js')]).then(([sc, ix, ci]) => { r3d = { ...sc, VIEWS: ix.VIEWS, cine: ci }; }).catch((e) => console.warn('3D unavailable, using 2D', e));
+let cine = null, cineKey = '';
 
 const R = TUNING.run;
 const g = setupCanvas(document.getElementById('game'));
@@ -23,7 +31,7 @@ function pickLevels() {
   return list.length ? list : LEVELS.filter((l) => !l.meta.stretch);
 }
 
-let levels = [], current = null, modeT = 0, lastTick = -1;
+let levels = [], current = null, view = null, modeT = 0, lastTick = -1;
 const setMode = (m) => { state.mode = m; modeT = 0; };
 const meta = () => levels[state.levelIndex].meta;
 
@@ -50,6 +58,9 @@ function beginLevel() {
   const Lv = levels[state.levelIndex];
   hideScreen();
   current = Lv.create({ w: W, h: H, rng, tuning: TUNING[Lv.meta.id] || {} });
+  view = null;
+  cineKey = '';
+  if (r3d?.VIEWS[Lv.meta.id]) { r3d.clearStage(); view = r3d.VIEWS[Lv.meta.id].createView(current); }
   state.timer = { left: Lv.meta.seconds, total: Lv.meta.seconds };
   lastTick = -1;
   setMode('play');
@@ -96,9 +107,30 @@ function afterResult() {
   beginTravel();
 }
 
+// Cinematic modes: build the 3D scene once per (mode, level) and let scenes2d draw text overlays on top.
+function drawCinematic(kind, t, make, draw2d) {
+  if (!r3d) { draw2d(); return; }
+  const key = kind + ':' + state.levelIndex;
+  if (cineKey !== key) { r3d.clearStage(); cine = make(); cineKey = key; }
+  cine.sync(t);
+  r3d.render();
+  g.clearRect(0, 0, W, H);
+  draw2d(true);
+}
+function drawLevel(dt) {
+  if (view) {
+    view.sync(dt, input);
+    r3d.render();
+    g.clearRect(0, 0, W, H);
+    const age = state.timer.total - state.timer.left;
+    if (age < 3) text(g, meta().hint, W / 2, 100, { size: 13, font: SANS, outline: TUNING.look.ink, alpha: Math.min(1, 3 - age) });
+  } else current.draw(g);
+}
+// The 2D canvas sits over the GL canvas; keep it transparent in 3D mode so dioramas show through.
+
 showTitle(startRun);
 // Console handle for playtesting and dev/smoke.mjs: ncs.state, ncs.level().debug
-globalThis.ncs = { state, level: () => current, startRun };
+globalThis.ncs = { state, level: () => current, get view() { return view; }, startRun };
 
 let last = performance.now();
 function frame(now) {
@@ -109,13 +141,13 @@ function frame(now) {
   if (input.mute) toggleMute();
 
   switch (state.mode) {
-    case 'title': drawTitle(g, state.time); break;
+    case 'title': drawCinematic('title', state.time, () => r3d.cine.createTitle(), (ov) => drawTitle(g, state.time, ov)); break;
     case 'landing':
-      drawLanding(g, modeT);
+      drawCinematic('landing', modeT, () => r3d.cine.createLanding(), (ov) => drawLanding(g, modeT, ov));
       if (modeT >= R.landingSeconds || input.skip || input.pressed) beginTravel();
       break;
     case 'travel':
-      drawTravel(g, modeT, meta(), state.levelIndex);
+      drawCinematic('travel', modeT, () => r3d.cine.createTravel(state.levelIndex), (ov) => drawTravel(g, modeT, meta(), state.levelIndex, ov));
       if (modeT >= R.travelSeconds) beginLevel();
       break;
     case 'play': {
@@ -123,16 +155,16 @@ function frame(now) {
       const s = Math.ceil(state.timer.left);
       if (s !== lastTick && s <= R.tickFrom && s > 0) { lastTick = s; emit('tick', { secondsLeft: s }); }
       const r = current.update(dt, input);
-      current.draw(g);
+      drawLevel(dt);
       if (r === 'win' || r === 'fail' || r === 'skip') finishLevel(r);
       else if (state.timer.left <= 0) { if (current) current.reason ||= 'Out of time. The sun is coming up.'; finishLevel('fail'); }
       break;
     }
     case 'result':
-      current?.draw(g);
+      if (current) drawLevel(dt);
       if (modeT >= R.resultSeconds) afterResult();
       break;
-    case 'win': case 'caught': drawEnd(g, modeT, state.mode); break;
+    case 'win': case 'caught': drawCinematic(state.mode, modeT, () => r3d.cine.createEnd(state.mode), (ov) => drawEnd(g, modeT, state.mode, ov)); break;
   }
   updateHud(state);
   endFrame();

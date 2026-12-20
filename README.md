@@ -2,7 +2,7 @@
 
 Santa lands in India. Nobody has a chimney. Every house is a new problem.
 
-A WarioWare-style run of one-screen mini-games: each stop is a different kind of Indian home, and Santa has to work out a new way to get the gift inside. Fail and someone posts about you in the society WhatsApp group. Three messages and the police are called.
+A WarioWare-style run of one-screen mini-games: each stop is a different kind of Indian home, rendered as a low-poly 3D diorama, and Santa has to work out a new way to get the gift inside. Fail and someone posts about you in the society WhatsApp group. Three messages and the police are called.
 
 ![title](assets/title.png)
 
@@ -13,6 +13,8 @@ python3 -m http.server 8000
 ```
 Open http://localhost:8000. No build step, no npm, nothing to install. Any static host works (GitHub Pages: serve from the repo root).
 
+Renders with Three.js (vendored, r170). `?r=2d` switches to the original flat canvas renderer: same game, same levels, useful on a weak machine or as a fallback.
+
 | | |
 |---|---|
 | **Play** | mouse / finger / Space (hold = hold) |
@@ -22,6 +24,7 @@ Open http://localhost:8000. No build step, no npm, nothing to install. Any stati
 | **Include stretch stubs** | `?all=1` |
 | **Fixed run** | `?seed=42` |
 | **Skip the landing gag** | `?skipintro` |
+| **2D fallback renderer** | `?r=2d` |
 
 ## The stops
 
@@ -33,6 +36,13 @@ Open http://localhost:8000. No build step, no npm, nothing to install. Any stati
 | ![](assets/kerala.png) | **Kerala** | Backwater house | Float it across on a coconut-shell boat. The current drifts you; the hyacinth sinks you. | hold to steer |
 
 Four stretch levels (Bengaluru clothesline zipline, Jaipur jharokha slingshot, Chennai power-cut stair climb, Kolkata letterbox puzzle) exist as skippable stubs. Twelve more are specced in [BRIEF.md](BRIEF.md).
+
+## The run
+
+| | | |
+|---|---|---|
+| ![](assets/landing.png) | ![](assets/win.png) | ![](assets/caught.png) |
+| Landing: "…where's the chimney?" | Win: chai on the water tank | Caught: the society group has decided |
 
 ## Scoring
 

@@ -6,7 +6,8 @@ import { TUNING } from './tuning.js';
 const L = TUNING.look;
 const ease = (p) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
 
-export function drawTitle(g, t) {
+export function drawTitle(g, t, overlay = false) {
+  if (overlay) return;
   sky(g, L.night); stars(g, t); moon(g, 820, 90, 34);
   skyline(g, H + 20, 7, '#1d1a3a'); skyline(g, H + 50, 3, '#2b2550');
   rect(g, 0, H - 20, W, 20, '#161230');
@@ -15,7 +16,14 @@ export function drawTitle(g, t) {
 }
 
 // 3.4 s. Sleigh lands on a terrace. Santa looks for a chimney. There is a water tank.
-export function drawLanding(g, t) {
+export function drawLanding(g, t, overlay = false) {
+  if (overlay) {
+    const sx = 300 + ease((t - 1.3) / 1.0) * 180;
+    if (t > 1.9 && t < 2.7) bubble(g, '…where\u2019s the chimney?', sx, 236);
+    if (t >= 2.7) bubble(g, 'Fine. Jugaad it is.', sx, 236);
+    text(g, 'click to skip', W - 12, H - 14, { size: 8, align: 'right', color: '#9a93b5', outline: null });
+    return;
+  }
   sky(g, L.night); stars(g, t); moon(g, 120, 80, 28);
   skyline(g, 400, 11, '#1d1a3a');
   rect(g, 0, 380, W, H - 380, '#4a4350'); rect(g, 0, 374, W, 10, '#6a6272');  // terrace floor + parapet edge
@@ -36,7 +44,8 @@ export function drawLanding(g, t) {
 }
 
 // Between levels: sleigh crosses the sky; the DOM card names the city.
-export function drawTravel(g, t, meta, index) {
+export function drawTravel(g, t, meta, index, overlay = false) {
+  if (overlay) return;
   sky(g, index % 2 ? L.dawn : L.dusk); stars(g, t, 30);
   skyline(g, H + 30, 20 + index, '#241c48');
   const p = t / TUNING.run.travelSeconds;
@@ -44,7 +53,8 @@ export function drawTravel(g, t, meta, index) {
 }
 
 // 'win': chai on the water tank. 'caught': the whole colony's lights come on.
-export function drawEnd(g, t, kind) {
+export function drawEnd(g, t, kind, overlay = false) {
+  if (overlay) return;
   if (kind === 'win') {
     sky(g, L.dawn); stars(g, t, 25); moon(g, 840, 80, 26);
     skyline(g, 420, 9, '#2b2550');

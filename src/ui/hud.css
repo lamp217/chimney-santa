@@ -2,7 +2,8 @@
 :root { --red: #e03a2f; --cream: #fff3dc; --gold: #ffd35a; --ink: #1a1222; --green: #2e8b57; --wa: #075e54; --wa-bubble: #ffffff; }
 html, body { margin: 0; height: 100%; background: #07091a; overflow: hidden; font-family: "Press Start 2P", monospace; color: var(--cream); }
 #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
-#game { display: block; width: 100%; height: 100%; touch-action: none; }
+#gl, #game { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+#gl { background: #07091a; }
 #hud, #ui { position: absolute; inset: 0; }
 #hud { pointer-events: none; display: none; }
 #hud.on { display: block; }

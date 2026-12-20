@@ -10,10 +10,12 @@
 </head>
 <body>
   <div id="stage">
+    <canvas id="gl" width="960" height="540"></canvas>
     <canvas id="game" width="960" height="540"></canvas>
     <div id="hud"></div>
     <div id="ui"></div>
   </div>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
